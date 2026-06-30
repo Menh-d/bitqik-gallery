@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+<html lang="lo" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium bitqik Design Gallery & Specs</title>
+    <!-- Tailwind CSS for modern rapid styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        glass: {
+                            light: 'rgba(255, 255, 255, 0.12)',
+                            dark: 'rgba(15, 23, 42, 0.35)',
+                        }
+                    },
+                    borderRadius: {
+                        'squircle': '2rem',
+                        'squircle-lg': '2.75rem',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts: Inter & Noto Sans Lao for premium typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Lao:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons for premium Apple-like minimalist iconography -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans Lao', sans-serif;
+            overflow-x: hidden;
+            background-color: #030712;
+        }
+
+        /* Apple Liquid Glass Premium Bezel Styling */
+        .liquid-glass-panel {
+            backdrop-filter: blur(var(--glass-blur, 24px));
+            -webkit-backdrop-filter: blur(var(--glass-blur, 24px));
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.03) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            box-shadow: 
+                inset 0 1px 1px rgba(255, 255, 255, 0.4),
+                0 1px 2px rgba(0, 0, 0, 0.15),
+                0 12px 40px rgba(0, 0, 0, 0.3);
+            position: relative;
+            transition: border-color 0.4s, box-shadow 0.4s;
+        }
+
+        /* Active glossy light beam follow mouse movement effect */
+        .liquid-glass-panel::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(
+                var(--light-angle, 135deg), 
+                rgba(255, 255, 255, var(--specular-opacity, 0.45)) 0%, 
+                rgba(255, 255, 255, 0.05) 50%, 
+                rgba(255, 255, 255, var(--specular-opacity, 0.45)) 100%
+            );
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        /* SVG Distortion Hook */
+        .refracted {
+            filter: url(#liquid-refraction);
+            will-change: filter;
+        }
+
+        /* Fluid background blob styling */
+        .fluid-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(70px);
+            opacity: 0.55;
+            mix-blend-mode: screen;
+            animation: blob-float 22s infinite alternate ease-in-out;
+            will-change: transform, border-radius;
+        }
+
+        @keyframes blob-float {
+            0% {
+                transform: translate(0px, 0px) scale(1) rotate(0deg);
+                border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+            }
+            33% {
+                transform: translate(80px, -120px) scale(1.15) rotate(120deg);
+                border-radius: 70% 30% 50% 50% / 30% 60% 40% 70%;
+            }
+            66% {
+                transform: translate(-100px, 80px) scale(0.9) rotate(240deg);
+                border-radius: 50% 60% 30% 70% / 60% 40% 60% 40%;
+            }
+            100% {
+                transform: translate(0px, 0px) scale(1) rotate(360deg);
+                border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+            }
+        }
+
+        /* Custom scrollbar to keep layout premium and minimal */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(3, 7, 18, 0.5);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Custom Elastic animations for Apple feel */
+        .elastic-transition {
+            transition: all 0.55s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* Glare effect on card hovers */
+        .glare-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255,255,255,0.18) 0%, rgba(255,255,255,0) 60%);
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 3;
+        }
+        .liquid-glass-card:hover .glare-overlay {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="relative min-h-screen text-slate-100 selection:bg-cyan-500 selection:text-white pb-12 overflow-y-auto">
+
+    <!-- DYNAMIC FLUID BACKGROUND BLOBS -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <div class="fluid-blob w-[500px] h-[500px] bg-orange-700 top-[-10%] left-[-10%]" style="animation-duration: 25s;"></div>
+        <div class="fluid-blob w-[600px] h-[600px] bg-amber-600 bottom-[-15%] right-[-10%]" style="animation-duration: 32s; animation-delay: -5s;"></div>
+        <div class="fluid-blob w-[450px] h-[450px] bg-orange-600 top-[35%] left-[40%]" style="animation-duration: 28s; animation-delay: -10s;"></div>
+        <div class="fluid-blob w-[400px] h-[400px] bg-red-800 top-[60%] left-[-5%]" style="animation-duration: 20s; animation-delay: -15s;"></div>
+    </div>
+
+    <!-- MAIN SVG REFRACTION FILTER FOR THE APP -->
+    <svg class="absolute w-0 h-0 overflow-hidden" xmlns="http://www.w3.org/2000/svg" version="1.1">
+        <defs>
+            <!-- Real-time dynamic refraction mapping using Perlin fractal noise -->
+            <filter id="liquid-refraction" x="-10%" y="-10%" width="120%" height="120%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="3" result="fractal-noise" seed="1" />
+                <feDisplacementMap in="SourceGraphic" in2="fractal-noise" scale="35" xChannelSelector="R" yChannelSelector="G" result="displaced" id="displacement-map" />
+                <feBlend in="SourceGraphic" in2="displaced" mode="normal" />
+            </filter>
+        </defs>
+    </svg>
+
+    <!-- CONTENT WRAPPER -->
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+
+        <!-- HEADER: Apple pill shape style navbar with Liquid Glass look -->
+        <header class="mb-10">
+            <div class="liquid-glass-panel rounded-full px-6 py-4 flex items-center justify-between">
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full overflow-hidden flex items-center justify-center shadow-lg shadow-cyan-500/20 bg-slate-900 border border-white/10">
+                        <img src="images/logo.png" class="w-full h-full object-cover" alt="bitqik Logo" onerror="this.style.display='none'">
+                    </div>
+                    <div>
+                        <span class="font-bold text-lg bg-clip-text text-transparent bg-gradient-to-r from-white via-slate-200 to-slate-400">bitqik Gallery</span>
+                        <span class="text-[10px] uppercase tracking-widest text-cyan-400 ml-2 font-mono">Studio v1.0</span>
+                    </div>
+                </div>
+
+                <!-- Action Button & System Controls -->
+                <div class="flex items-center gap-3">
+                    <button onclick="tryOpenSettings()" class="px-5 py-2.5 rounded-full flex items-center gap-2 text-slate-200 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 transition-all font-semibold text-sm shadow-md" title="ການຕັ້ງຄ່າ">
+                        <i data-lucide="sliders" class="w-4 h-4 text-cyan-400"></i>
+                        <span>ການຕັ້ງຄ່າ (Settings)</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- INTRO HERO dashboard header -->
+        <section class="mb-12 py-6">
+            <div class="max-w-3xl space-y-4">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-xs font-semibold text-cyan-400">
+                    <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+                    bitqik Design Studio Dashboard
+                </div>
+                <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+                    ຄັງຜົນງານອອກແບບ <span class="bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 via-indigo-400 to-pink-400">bitqik Gallery</span>
+                </h1>
+                <p class="text-slate-400 text-base max-w-2xl leading-relaxed">
+                    ຍິນດີຕ້ອນຮັບເຂົ້າສູ່ສູນລວມຜົນງານການອອກແບບ ແລະ Mockups ຜະລິດຕະພັນຂອງ bitqik.
+                </p>
+            </div>
+        </section>
+
+        <!-- DASHBOARD VIEW (Main Dashboard showing Galleries) -->
+        <section id="dashboard-view" class="space-y-8 mb-20 relative z-10">
+            <div class="border-b border-white/10 pb-4">
+                <h2 class="text-2xl font-extrabold text-white tracking-wide flex items-center gap-3">
+                    <i data-lucide="layout-grid" class="w-6 h-6 text-cyan-400"></i>
+                    ຄັງຜົນງານທັງໝົດ
+                </h2>
+                <p class="text-slate-400 text-xs mt-1">ເລືອກຄັງຜົນງານເພື່ອເບິ່ງລາຍລະອຽດ Mockups ແລະ Specifications</p>
+            </div>
+            
+            <!-- Galleries Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="galleries-grid">
+                <!-- Gallery Cards dynamically injected here -->
+            </div>
+        </section>
+
+        <!-- SUB-GALLERY VIEW (Hidden by default) -->
+        <section id="gallery-view" class="space-y-8 mb-20 p-8 liquid-glass-panel rounded-squircle-lg border-white/10 relative overflow-hidden hidden">
+            <div class="absolute -right-20 -top-20 w-80 h-80 bg-cyan-500/5 rounded-full blur-3xl pointer-events-none"></div>
+            
+            <div class="border-b border-white/10 pb-4 relative z-10 flex flex-col gap-2">
+                <div>
+                    <!-- Enlarged styled glassmorphic Back Button -->
+                    <button onclick="showDashboardView()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white/10 border border-white/20 hover:bg-white/20 hover:border-cyan-400 hover:text-white transition-all mb-4 shadow-md text-xs font-semibold text-cyan-400">
+                        <i data-lucide="arrow-left" class="w-4 h-4 text-cyan-400"></i>
+                        <span>ກັບຄືນໜ້າຫຼັກ (Back to Dashboard)</span>
+                    </button>
+                    <h2 class="text-2xl font-extrabold text-white tracking-wide flex items-center gap-3" id="active-gallery-title">
+                        ຄັງຜົນງານ Mockup ກະເປົາ
+                    </h2>
+                    <p class="text-slate-400 text-xs mt-1" id="active-gallery-desc">ລວມຜົນງານການອອກແບບ ແລະ Specifications ຂອງກະເປົາ</p>
+                </div>
+            </div>
+
+            <!-- Filter Navigation Tabs (Desktop & Mobile) -->
+            <div class="relative z-10 space-y-4">
+                <div class="hidden md:flex items-center gap-2 border-b border-white/5 pb-2" id="filter-nav">
+                    <!-- Filters populated dynamically by JS -->
+                </div>
+                <div class="flex md:hidden overflow-x-auto gap-2 pb-2" id="filter-nav-mobile">
+                    <!-- Mobile filters populated dynamically -->
+                </div>
+            </div>
+
+            <!-- Active category label -->
+            <div class="flex justify-between items-center pb-2 relative z-10">
+                <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse"></span>
+                    <h3 id="gallery-title" class="text-sm font-bold tracking-wide text-slate-300">ໝວດໝູ່ທັງໝົດ</h3>
+                </div>
+                <div class="text-xs text-slate-400" id="item-count">
+                    ກຳລັງສະແດງ 8 ຮູບ Mockup
+                </div>
+            </div>
+
+            <!-- Grid container -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 relative z-10" id="gallery-grid">
+                <!-- Gallery Cards dynamically injected here -->
+            </div>
+        </section>
+    </div>
+
+    <!-- IMMERSIVE INTERACTIVE GALLERY LIGHTBOX WITH FULL SCREEN VIEW & COLLAPSIBLE SIDE SPECS -->
+    <div id="lightbox" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-3xl hidden flex-col justify-between p-6 opacity-0 transition-opacity duration-300 overflow-y-auto">
+        
+        <!-- Lightbox Top bar -->
+        <div class="w-full max-w-7xl mx-auto flex items-center justify-between z-10 pb-4">
+            <div class="flex items-center gap-3">
+                <span id="lightbox-badge" class="px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-500/20 text-xs font-semibold text-cyan-400 uppercase tracking-widest font-mono"></span>
+                <h3 id="lightbox-title" class="text-base sm:text-lg font-bold text-slate-100"></h3>
+            </div>
+            <div class="flex items-center gap-3">
+                <!-- Toggle specs sheet panel button -->
+                <button onclick="toggleSpecsPanel()" class="w-12 h-12 rounded-full bg-white/5 border border-white/10 hover:bg-white/15 text-cyan-400 hover:text-white flex items-center justify-center transition-all" title="ຂໍ້ມູນສະເພາະ (Toggle Details)">
+                    <i data-lucide="info" class="w-6 h-6"></i>
+                </button>
+                <button onclick="closeLightbox()" class="w-12 h-12 rounded-full bg-white/5 border border-white/10 hover:bg-white/15 text-white flex items-center justify-center transition-all">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Lightbox Core Content & Floating Specs Panel -->
+        <div class="flex-1 flex items-center justify-center w-full relative py-4 overflow-hidden">
+            
+            <!-- Centered Image Container (padding adjusts dynamically on desktop when side panel is open) -->
+            <div id="lightbox-img-wrapper" class="w-full h-full flex items-center justify-center p-4 lg:p-12 transition-all duration-300 ease-out z-10 lg:mr-[400px] relative">
+                <!-- Left Arrow button (nested, centered vertically) -->
+                <button onclick="prevImage()" class="absolute left-10 lg:left-6 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/10 border border-white/20 text-white hover:bg-white/20 hover:border-cyan-400 flex items-center justify-center transition-all z-20 shadow-lg">
+                    <i data-lucide="chevron-left" class="w-6 h-6"></i>
+                </button>
+
+                <div class="backdrop-blur-3xl bg-black/60 border border-white/10 rounded-squircle-lg p-2 max-w-full max-h-[80vh] aspect-[4/3] overflow-hidden group/lb relative shadow-2xl shadow-black/80">
+                    <div class="glare-overlay"></div>
+                    <img id="lightbox-img" src="" class="w-full h-full object-contain rounded-2xl transition-transform duration-500 ease-out select-none bg-slate-900/40" alt="">
+                </div>
+
+                <!-- Right Arrow button (nested, centered vertically) -->
+                <button onclick="nextImage()" class="absolute right-10 lg:right-6 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/10 border border-white/20 text-white hover:bg-white/20 hover:border-cyan-400 flex items-center justify-center transition-all z-20 shadow-lg">
+                    <i data-lucide="chevron-right" class="w-6 h-6"></i>
+                </button>
+            </div>
+
+            <!-- Floating Translucent Specifications Sidebar (collapsible / slides off screen) -->
+            <div id="lightbox-specs-panel" class="fixed right-6 top-24 bottom-24 w-96 max-w-[calc(100vw-3rem)] rounded-squircle p-6 liquid-glass-panel border-white/20 z-30 shadow-2xl transition-all duration-300 ease-out transform translate-x-0 flex flex-col justify-between overflow-y-auto">
+                <div class="space-y-6">
+                    <div class="border-b border-white/10 pb-3">
+                        <span class="text-xs text-cyan-400 font-bold uppercase tracking-wider">SPECIFICATION SHEET</span>
+                        <h4 class="text-xl font-extrabold text-white mt-1">ລາຍລະອຽດທາງເຕັກນິກ</h4>
+                    </div>
+
+                    <!-- Technical Fields -->
+                    <div class="space-y-4">
+                        <!-- Dimensions -->
+                        <div class="flex items-start gap-3">
+                            <div class="p-2 rounded-lg bg-white/5 border border-white/10 text-cyan-400 mt-0.5">
+                                <i data-lucide="maximize" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <span class="block text-slate-400 text-xs">ຂະໜາດ (Dimensions)</span>
+                                <span id="spec-dimensions" class="text-sm font-semibold text-slate-100">-</span>
+                            </div>
+                        </div>
+
+                        <!-- Material -->
+                        <div class="flex items-start gap-3">
+                            <div class="p-2 rounded-lg bg-white/5 border border-white/10 text-cyan-400 mt-0.5">
+                                <i data-lucide="pocket" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <span class="block text-slate-400 text-xs">ວັດສະດຸຜ້າ (Material)</span>
+                                <span id="spec-material" class="text-sm font-semibold text-slate-100">-</span>
+                            </div>
+                        </div>
+
+                        <!-- Printing Method -->
+                        <div class="flex items-start gap-3">
+                            <div class="p-2 rounded-lg bg-white/5 border border-white/10 text-cyan-400 mt-0.5">
+                                <i data-lucide="printer" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <span class="block text-slate-400 text-xs">ວິທີການຈັດພິມ (Printing Method)</span>
+                                <span id="spec-printing" class="text-sm font-semibold text-slate-100">-</span>
+                            </div>
+                        </div>
+
+                        <!-- Print Area -->
+                        <div class="flex items-start gap-3">
+                            <div class="p-2 rounded-lg bg-white/5 border border-white/10 text-cyan-400 mt-0.5">
+                                <i data-lucide="crop" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <span class="block text-slate-400 text-xs">ພື້ນທີ່ຈັດພິມ (Print Area)</span>
+                                <span id="spec-area" class="text-sm font-semibold text-slate-100">-</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Specs Footer -->
+                <div class="pt-6 border-t border-white/10 flex items-center justify-between mt-6">
+                    <span id="spec-description" class="text-xs text-slate-400 mr-4 line-clamp-3"></span>
+                    <a id="lightbox-download" href="" download class="px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-white text-xs font-bold transition-colors flex items-center gap-1.5 shrink-0 shadow-lg shadow-cyan-500/20">
+                        <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                        ດາວໂຫຼດ
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lightbox Bottom bar/Indicators -->
+        <div class="w-full max-w-4xl mx-auto flex items-center justify-center gap-2 overflow-x-auto py-2 z-10">
+            <div id="lightbox-dots" class="flex gap-2"></div>
+        </div>
+    </div>
+
+    <!-- GLOBAL SYSTEM CUSTOMIZATION SETTINGS MODAL (With Glass studio & AI Generator integrated) -->
+    <div id="settings-modal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-md hidden items-center justify-center p-4">
+        <div class="liquid-glass-panel rounded-squircle-lg max-w-lg w-full p-6 space-y-6 max-h-[90vh] overflow-y-auto">
+            
+            <!-- Modal Header -->
+            <div class="flex justify-between items-center border-b border-white/10 pb-3">
+                <h3 class="font-bold text-lg text-slate-100 flex items-center gap-2">
+                    <i data-lucide="sliders" class="w-5 h-5 text-cyan-400"></i>
+                    \ການຕັ້ງຄ່າ Liquid Glass
+                </h3>
+                <button onclick="toggleSettingsModal()" class="text-slate-400 hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="space-y-6">
+                <!-- 1. Background Theme Options -->
+                <div class="space-y-2">
+                    <span class="block text-sm font-semibold text-slate-300">ຮູບແບບພື້ນຫຼັງ (Background Theme)</span>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button onclick="changeBackgroundTheme('dynamic')" class="p-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-slate-300 text-left flex items-center justify-between">
+                            <span>ຂອງແຫຼວເຄື່ອນໄຫວ</span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse"></span>
+                        </button>
+                        <button onclick="changeBackgroundTheme('dark')" class="p-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-slate-300 text-left flex items-center justify-between">
+                            <span>ມືດສະໜິດ</span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-slate-900 border border-white/25"></span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Custom Background Options -->
+                <div class="space-y-3 bg-white/5 p-4 rounded-2xl border border-white/5">
+                    <span class="block text-xs font-bold text-slate-300 flex items-center gap-1.5 uppercase tracking-wider">
+                        <i data-lucide="image" class="w-4 h-4 text-cyan-400"></i>
+                        ຮູບພາບພື້ນຫຼັງສ່ວນຕົວ (Custom Background)
+                    </span>
+                    
+                    <div class="flex gap-2 p-1 bg-slate-950/60 rounded-xl">
+                        <button type="button" onclick="setCustomBgTab('link')" id="tab-bg-link" class="flex-1 py-1.5 rounded-lg text-[10px] font-bold text-cyan-400 bg-white/5 transition-all">Link URL</button>
+                        <button type="button" onclick="setCustomBgTab('upload')" id="tab-bg-upload" class="flex-1 py-1.5 rounded-lg text-[10px] font-bold text-slate-400 hover:text-white transition-all">Upload File</button>
+                    </div>
+
+                    <!-- URL Link input tab content -->
+                    <div id="bg-link-content" class="space-y-2">
+                        <div class="flex gap-2">
+                            <input type="text" id="bg-url-input" placeholder="ປ້ອນລິ້ງຮູບພາບ (e.g. https://domain.com/image.jpg)" 
+                                class="flex-1 px-3 py-2 rounded-xl bg-slate-900/80 border border-white/10 text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-cyan-500">
+                            <button type="button" onclick="applyCustomBgUrl()" class="px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-white text-xs font-bold transition-all">Apply</button>
+                        </div>
+                    </div>
+
+                    <!-- Upload File tab content -->
+                    <div id="bg-upload-content" class="space-y-2 hidden">
+                        <label class="block w-full border border-dashed border-white/20 hover:border-cyan-500/50 rounded-xl p-3 text-center cursor-pointer hover:bg-white/5 transition-all">
+                            <input type="file" id="bg-file-input" accept="image/*" class="hidden" onchange="handleCustomBgUpload(event)">
+                            <div class="flex flex-col items-center space-y-1">
+                                <i data-lucide="upload-cloud" class="w-5 h-5 text-slate-400"></i>
+                                <span class="text-[10px] text-slate-400">ຄລິກເພື່ອອັບໂຫຼດຮູບພາບ</span>
+                            </div>
+                        </label>
+                    </div>
+
+                    <!-- Active custom background status -->
+                    <div id="custom-bg-status" class="hidden flex items-center justify-between text-[10px] text-slate-400 border-t border-white/5 pt-2">
+                        <span class="flex items-center gap-1"><i data-lucide="check" class="w-3 h-3 text-green-400"></i> ກຳລັງໃຊ້ພື້ນຫຼັງສ່ວນຕົວ</span>
+                        <button type="button" onclick="clearCustomBackground()" class="text-rose-400 hover:underline">ລຶບພື້ນຫຼັງ</button>
+                    </div>
+                </div>
+
+                <hr class="border-white/10">
+
+                <!-- 2. Fluid Animation Speed -->
+                <div class="space-y-2">
+                    <span class="block text-sm font-semibold text-slate-300">ຄວາມໄວຂອງຂອງແຫຼວ (Fluid Speed)</span>
+                    <div class="flex gap-2">
+                        <button id="speed-fast" onclick="adjustFluidSpeed(12)" class="flex-1 py-1.5 px-3 rounded-lg bg-white/5 text-xs text-slate-300 hover:bg-white/10">ໄວ</button>
+                        <button id="speed-normal" onclick="adjustFluidSpeed(22)" class="flex-1 py-1.5 px-3 rounded-lg bg-white/5 text-xs text-slate-300 hover:bg-white/10">ປົກກະຕິ</button>
+                        <button id="speed-slow" onclick="adjustFluidSpeed(45)" class="flex-1 py-1.5 px-3 rounded-lg bg-white/5 text-xs text-slate-300 hover:bg-white/10">ຊ້າ</button>
+                    </div>
+                </div>
+
+                <hr class="border-white/10">
+
+                <!-- 3. Glass Studio Sliders (Consolidated here) -->
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h4 class="font-bold text-sm text-slate-300 flex items-center gap-2">
+                            <i data-lucide="sliders-horizontal" class="w-4 h-4 text-cyan-400"></i>
+                            ປັບແຕ່ງລະດັບແກ້ວຫຼອວ (Studio Sliders)
+                        </h4>
+                        <button onclick="resetSliders()" class="text-xs text-slate-400 hover:text-white transition-colors">ຣີເຊັດ</button>
+                    </div>
+                    
+                    <!-- Refraction Slider -->
+                    <div class="space-y-1">
+                        <div class="flex justify-between text-xs font-semibold">
+                            <span class="text-slate-400">ລະດັບການຫັກເຫ (Refraction Scale)</span>
+                            <span id="val-refraction" class="text-cyan-400">35px</span>
+                        </div>
+                        <input type="range" id="slider-refraction" min="0" max="100" value="35" 
+                            class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500">
+                    </div>
+
+                    <!-- Blur Slider -->
+                    <div class="space-y-1">
+                        <div class="flex justify-between text-xs">
+                            <span class="text-slate-400">ຄວາມມົວພື້ນຫຼັງ (Backdrop Blur)</span>
+                            <span id="val-blur" class="text-cyan-400">24px</span>
+                        </div>
+                        <input type="range" id="slider-blur" min="0" max="64" value="24" 
+                            class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500">
+                    </div>
+
+                    <!-- Specular Highlight Intensity -->
+                    <div class="space-y-1">
+                        <div class="flex justify-between text-xs">
+                            <span class="text-slate-400">ຄວາມສະຫວ່າງແສງສະທ້ອນ (Highlights)</span>
+                            <span id="val-specular" class="text-cyan-400">45%</span>
+                        </div>
+                        <input type="range" id="slider-specular" min="10" max="100" value="45" 
+                            class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500">
+                    </div>
+                </div>
+
+                <hr class="border-white/10">
+
+                <!-- 4. AI Wallpaper Generator (Consolidated here) -->
+                <div class="space-y-4" id="ai-generator-modal-section">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-lg bg-purple-500/10 border border-purple-500/30 flex items-center justify-center">
+                            <i data-lucide="sparkles" class="w-4 h-4 text-purple-400"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-sm text-slate-200">AI ສ້າງຮູບພື້ນຫຼັງຫຼອວແກ້ວ</h4>
+                            <p class="text-[10px] text-slate-400">ສ້າງຮູບພາບພື້ນຫຼັງສິລະປະແກ້ວຫຼອວດ້ວຍລະບົບ Imagen 4.0</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3">
+                        <textarea id="prompt-input" rows="2" placeholder="ຕົວຢ່າງ: Abstract premium canvas texture background with fluid blue glass refraction, realistic depth of field, high-end Apple product presentation style" 
+                            class="w-full px-3 py-2 rounded-xl bg-slate-900/80 border border-white/10 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-cyan-500 focus:border-transparent text-xs transition-all"></textarea>
+                        
+                        <!-- Prompt helper ideas tags -->
+                        <div class="flex flex-wrap gap-1 items-center">
+                            <span class="text-[10px] text-slate-500 mr-1">ແນວຄິດດ່ວນ:</span>
+                            <button onclick="setPromptIdea('Premium canvas texture closeup, glossy translucent blue liquid glass drop, studio lighting')" class="px-2 py-0.5 rounded bg-slate-900 text-[10px] text-cyan-400 hover:bg-slate-800 transition-colors">Canvas & Glass</button>
+                            <button onclick="setPromptIdea('Minimalist white bag outline on an iridescent fluid backdrop, high refraction 3D render')" class="px-2 py-0.5 rounded bg-slate-900 text-[10px] text-purple-400 hover:bg-slate-800 transition-colors">Bag Art</button>
+                            <button onclick="setPromptIdea('Cosmic dark navy fluid wave over organic canvas fibers, glowing neon particles')" class="px-2 py-0.5 rounded bg-slate-900 text-[10px] text-pink-400 hover:bg-slate-800 transition-colors">Cosmic</button>
+                        </div>
+                    </div>
+
+                    <button id="btn-generate" onclick="generateAIImage()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 text-white text-xs font-bold hover:opacity-95 transition-all flex items-center justify-center gap-2 shadow-md">
+                        <i data-lucide="wand-2" class="w-4 h-4"></i>
+                        <span>ເລີ່ມການສ້າງດ້ວຍ AI</span>
+                    </button>
+
+                    <!-- Image result preview container -->
+                    <div class="w-full aspect-[4/3] bg-slate-950/60 border border-white/5 rounded-2xl flex flex-col items-center justify-center relative overflow-hidden p-3" id="ai-result-container">
+                        
+                        <!-- Placeholder -->
+                        <div class="text-center space-y-2 py-6 px-4" id="ai-placeholder-content">
+                            <div class="w-12 h-12 rounded-full bg-slate-900 flex items-center justify-center mx-auto border border-white/5">
+                                <i data-lucide="image-plus" class="w-6 h-6 text-slate-500"></i>
+                            </div>
+                            <div class="space-y-0.5">
+                                <h5 class="text-xs font-bold text-slate-300">ຜົນງານທີ່ໄດ້ຮັບ</h5>
+                                <p class="text-[10px] text-slate-500">ຮູບພາບທີ່ສ້າງດ້ວຍ AI ຈະມາສະແດງຢູ່ນີ້ພ້ອມໃຫ້ດາວໂຫຼດ ຫຼື ເພີ່ມເຂົ້າຄັງ.</p>
+                            </div>
+                        </div>
+
+                        <!-- Loader -->
+                        <div class="hidden flex-col items-center justify-center space-y-3 py-6" id="ai-loader">
+                            <div class="relative w-16 h-16">
+                                <div class="absolute inset-0 rounded-full border-4 border-cyan-500/20 border-t-cyan-400 animate-spin"></div>
+                                <div class="absolute inset-2 rounded-full border-4 border-purple-500/10 border-b-purple-400 animate-spin" style="animation-direction: reverse; animation-duration: 1.5s;"></div>
+                                <div class="absolute inset-3 rounded-full bg-white/5 flex items-center justify-center">
+                                    <i data-lucide="loader-2" class="w-5 h-5 text-cyan-400 animate-spin"></i>
+                                </div>
+                            </div>
+                            <div class="text-center">
+                                <p class="text-xs font-bold text-slate-200">ກຳລັງປະມວນຜົນຮູບພາບ...</p>
+                                <p class="text-[9px] text-purple-400 animate-pulse mt-0.5">Imagen 4.0 is blending visual optics</p>
+                            </div>
+                        </div>
+
+                        <!-- Final Image Preview -->
+                        <div class="hidden w-full h-full relative group" id="ai-image-wrapper">
+                            <img src="" id="ai-output-img" class="w-full h-full object-cover rounded-xl" alt="AI Generated image">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-4 space-y-2">
+                                <p class="text-[10px] text-slate-300 line-clamp-2" id="ai-active-prompt"></p>
+                                <div class="flex gap-2">
+                                    <button onclick="addGeneratedToGallery()" class="flex-1 py-1.5 px-3 rounded-lg bg-cyan-500 text-white text-[10px] font-semibold hover:bg-cyan-400 transition-colors flex items-center justify-center gap-1">
+                                        <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                                        ເພີ່ມເຂົ້າຄັງຮູບພາບ
+                                    </button>
+                                    <a href="" id="ai-download-link" download="liquid-glass-ai.png" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors">
+                                        <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Modal Footer -->
+                <div class="pt-4 border-t border-white/10 flex gap-2">
+                    <button onclick="toggleSettingsModal()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white text-xs font-bold transition-all shadow-md">ສໍາເລັດ (Done)</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PASSWORD PROTECTION MODAL (Gated at 0101) -->
+    <div id="password-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-md hidden items-center justify-center p-4">
+        <div class="liquid-glass-panel rounded-squircle-lg max-w-sm w-full p-6 space-y-6 text-center">
+            <div class="flex flex-col items-center space-y-3">
+                <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center shadow-lg">
+                    <i data-lucide="lock" class="w-6 h-6 text-cyan-400"></i>
+                </div>
+                <h3 class="font-bold text-lg text-slate-100">ເຂົ້າສູ່ການຕັ້ງຄ່າ</h3>
+                <p class="text-xs text-slate-400">ກະລຸນາປ້ອນລະຫັດຜ່ານເພື່ອເຂົ້າເຖິງເຄື່ອງມືປັບແຕ່ງລະບົບ</p>
+            </div>
+
+            <div class="space-y-4">
+                <input type="password" id="passcode-input" placeholder="••••" maxlength="6" 
+                    class="w-full text-center tracking-widest px-4 py-3 rounded-xl bg-slate-900/80 border border-white/10 text-white placeholder-slate-600 focus:outline-none focus:ring-1 focus:ring-cyan-500 text-lg">
+                
+                <div class="flex gap-2">
+                    <button onclick="togglePasswordModal()" class="w-1/2 py-2.5 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 text-xs font-bold text-slate-300 transition-colors">
+                        ຍົກເລີກ
+                    </button>
+                    <button onclick="validatePasscode()" class="w-1/2 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white text-xs font-bold transition-all shadow-md">
+                        ຢືນຢັນ
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC & INTERACTION ENGINE -->
+    <script>
+        // API key variables
+        const apiKey = ""; 
+
+        // State variables for Specs Panel in Lightbox
+        let isSpecsOpen = true; // Default spec panel visible
+
+        // Galleries Metadata database
+        let galleriesData = [
+            {
+                id: "bags",
+                title: "ຄັງຜົນງານ Mockup ກະເປົາ",
+                laoTitle: "ຄັງຜົນງານ Mockup ກະເປົາ",
+                brand: "bitqik & Tether Artwork",
+                desc: "ຄັງລວມຜົນງານການອອກແບບກະເປົາຜ້າ Canvas ແລະ ກະເປົາ Tote ຈຳນວນ 8 ແບບ ພ້ອມລາຍລະອຽດຂະໜາດ ແລະ ວັດສະດຸ.",
+                coverUrl: "images/T1.png",
+                itemCount: 8,
+                category: "bags"
+            }
+        ];
+
+        // Core Gallery Data populated from uploaded mockups with details extracted
+        let galleryData = [
+            {
+                id: 1,
+                title: "Canvas Shoulder Bag Mockup",
+                laoTitle: "ກະເປົາສະພາຍບ່າ Canvas Blue",
+                category: "shoulder",
+                laoCategory: "ສະພາຍບ່າ",
+                url: "images/T1.png",
+                desc: "Premium canvas shoulder bag with adjustable strap and contrast base print. Ideal for everyday use and events.",
+                specs: {
+                    dimensions: "38 cm (ສູງ) x 30 cm (ກວ້າງ) x 10 cm (ໜາ)",
+                    material: "100% Cotton Canvas (Natural Color & Navy Strap/Bottom)",
+                    printing: "Screen Printing / Heat Transfer / DTF",
+                    area: "ດ້ານໜ້າ (Front Area): 25 cm (W) x 25 cm (H)"
+                }
+            },
+            {
+                id: 2,
+                title: "Tote Bag Rope Handle Mockup",
+                laoTitle: "ກະເປົາ Tote ຫູເຊືອກ Natural & Navy",
+                category: "tote",
+                laoCategory: "ກະເປົາ Tote",
+                url: "images/T2.png",
+                desc: "Stylish and durable tote bag with comfortable rope handles and strength knot detail. Dual color options.",
+                specs: {
+                    dimensions: "40 cm (ສູງ) x 38 cm (ກວ້າງ) x 10 cm (ໜາ)",
+                    material: "Canvas-like Polyester (Beige & Navy)",
+                    printing: "Screen Printing / Heat Transfer",
+                    area: "ດ້ານໜ້າ ແລະ ດ້ານຫຼັງ: 30 cm (W) x 25 cm (H)"
+                }
+            },
+            {
+                id: 3,
+                title: "Bitqik Academy Leather Handle Tote",
+                laoTitle: "ກະເປົາສະຖາບັນ bitqik ຫູໜັງ",
+                category: "gradient",
+                laoCategory: "ແບບໄລ່ສີ",
+                url: "images/T3.png",
+                desc: "Modern and sleek tote bag designed for Bitqik Academy. Features premium leather handles and strong bottom structure.",
+                specs: {
+                    dimensions: "38 cm (ສູງ) x 38 cm (ກວ້າງ) x 10 cm (ໜາ)",
+                    material: "Premium Canvas-like Fabric with Navy Leather Handles",
+                    printing: "Heat Transfer / Screen Printing",
+                    area: "ດ້ານໜ້າ ແລະ ດ້ານຫຼັງ: 38 cm (W) x 38 cm (H)"
+                }
+            },
+            {
+                id: 4,
+                title: "Bitqik & Tether Vibrant Gradient Tote",
+                laoTitle: "ກະເປົາໄລ່ສີ bitqik & Tether Vibrant",
+                category: "gradient",
+                laoCategory: "ແບບໄລ່ສີ",
+                url: "images/T4.png",
+                desc: "Vibrant blue and aqua gradient design with high-quality printing, contrasting light-blue or orange handles.",
+                specs: {
+                    dimensions: "42 cm (ສູງ) x 38 cm (ກວ້າງ) x 8 cm (ໜາ)",
+                    material: "Premium Cotton Canvas (Blue Gradient or Aqua Gradient)",
+                    printing: "High Quality Digital Printing (Full Color / Fade Resistant)",
+                    area: "ດ້ານໜ້າ ແລະ ດ້ານຫຼັງ: 28 cm (W) x 32 cm (H)"
+                }
+            },
+            {
+                id: 5,
+                title: "Heavy Duty Black Canvas Tote",
+                laoTitle: "ກະເປົາຜ້າໃບດຳ Heavy Duty ໝຸດໂລຫະ",
+                category: "minimal",
+                laoCategory: "ແບບມີນີມອນ",
+                url: "images/T5.png",
+                desc: "Strong and reinforced handles with metal rivets, black heavy duty canvas structure for extra support.",
+                specs: {
+                    dimensions: "36 cm (ສູງ) x 40 cm (ກວ້າງ) x 12 cm (ໜາ)",
+                    material: "Premium Canvas (Heavy Duty Black)",
+                    printing: "Screen Printing / Heat Transfer",
+                    area: "ດ້ານໜ້າ ແລະ ດ້ານຫຼັງ: 28 cm (W) x 24 cm (H)"
+                }
+            },
+            {
+                id: 6,
+                title: "Black Canvas Tote with White Handles",
+                laoTitle: "ກະເປົາຜ້າໃບດຳ ຫູຂາວ Contrast",
+                category: "minimal",
+                laoCategory: "ແບບມີນີມອນ",
+                url: "images/T6.png",
+                desc: "Minimal and modern black canvas with contrasting comfortable white cotton handles. Reusable and eco-friendly.",
+                specs: {
+                    dimensions: "40 cm (ສູງ) x 35 cm (ກວ້າງ) x 10 cm (ໜາ)",
+                    material: "Premium Canvas (Black with White Cotton Handles)",
+                    printing: "Screen Printing / Heat Transfer",
+                    area: "ດ້ານໜ້າ ແລະ ດ້ານຫຼັງ: 28 cm (W) x 28 cm (H)"
+                }
+            },
+            {
+                id: 7,
+                title: "Natural White Cotton Canvas Tote",
+                laoTitle: "ກະເປົາຜ້າຝ້າຍທຳມະຊາດ Natural White",
+                category: "minimal",
+                laoCategory: "ແບບມີນີມອນ",
+                url: "images/T8.png",
+                desc: "Clean minimalist design with wide handles, spacious main compartment, and bottom base for support.",
+                specs: {
+                    dimensions: "38 cm (ສູງ) x 36 cm (ກວ້າງ) x 12 cm (ໜາ)",
+                    material: "Premium Cotton Canvas (Natural White)",
+                    printing: "High Quality Digital Printing (Full Color / Fade Resistant)",
+                    area: "ດ້ານໜ້າ ແລະ ດ້ານຫຼັງ: 28 cm (W) x 28 cm (H)"
+                }
+            },
+            {
+                id: 8,
+                title: "White & Dark Gray Dual Options Tote",
+                laoTitle: "ກະເປົາຫູຍາວ White/Blue & Dark Gray",
+                category: "tote",
+                laoCategory: "ກະເປົາ Tote",
+                url: "images/T7.png",
+                desc: "Everyday tote bag featuring comfortable long handles and spacious structure. Available in white/blue and dark gray themes.",
+                specs: {
+                    dimensions: "40 cm (ສູງ) x 36 cm (ກວ້າງ) x 10 cm (ໜາ)",
+                    material: "Premium Cotton Canvas (White/Blue & Dark Gray/Black)",
+                    printing: "High Quality Digital Printing (Full Color / Vibrant Color)",
+                    area: "ດ້ານໜ້າ ແລະ ດ້ານຫຼັງ: 28 cm (W) x 28 cm (H)"
+                }
+            }
+        ];
+
+        // Active State variables
+        let currentFilter = "all";
+        let activeLightboxIndex = 0;
+        let generatedImagesCount = 0;
+        let currentAiImageUrl = "";
+        let currentAiPrompt = "";
+
+        // Categories translation list
+        const categories = {
+            "all": "ທັງໝົດ",
+            "shoulder": "ສະພາຍບ່າ",
+            "tote": "ກະເປົາ Tote",
+            "gradient": "ແບບໄລ່ສີ (Gradient)",
+            "minimal": "ແບບມີນີມອນ (Minimal)",
+            "ai": "AI ສ້າງ"
+        };
+
+        const SETTINGS_KEY = "bitqik_gallery_settings";
+        
+        let appSettings = {
+            theme: "dynamic",
+            speed: 22,
+            refraction: 35,
+            blur: 24,
+            specular: 45,
+            bgType: "theme",
+            customBgSource: "link",
+            customBgValue: ""
+        };
+
+        function saveSettings() {
+            localStorage.setItem(SETTINGS_KEY, JSON.stringify(appSettings));
+        }
+
+        function loadSettings() {
+            const saved = localStorage.getItem(SETTINGS_KEY);
+            if (saved) {
+                try {
+                    const parsed = JSON.parse(saved);
+                    appSettings = { ...appSettings, ...parsed };
+                } catch (e) {
+                    console.error("Failed to parse settings", e);
+                }
+            }
+            applyAllSettings();
+        }
+
+        function applyAllSettings() {
+            // Apply theme or custom background
+            if (appSettings.bgType === "custom" && appSettings.customBgValue) {
+                applyCustomBackgroundValue(appSettings.customBgValue);
+            } else {
+                changeBackgroundTheme(appSettings.theme, false);
+            }
+            
+            // Apply speed (don't show toast on start)
+            adjustFluidSpeed(appSettings.speed, false);
+            
+            // Apply slider UI values
+            document.getElementById('slider-refraction').value = appSettings.refraction;
+            document.getElementById('slider-blur').value = appSettings.blur;
+            document.getElementById('slider-specular').value = appSettings.specular;
+            
+            document.getElementById('val-refraction').textContent = `${appSettings.refraction}px`;
+            document.getElementById('val-blur').textContent = `${appSettings.blur}px`;
+            document.getElementById('val-specular').textContent = `${appSettings.specular}%`;
+            
+            // Apply slider settings in SVG and CSS variables
+            applySettings(appSettings.refraction, appSettings.blur, appSettings.specular);
+        }
+
+        // Passcode verification logic
+        function tryOpenSettings() {
+            document.getElementById('passcode-input').value = '';
+            togglePasswordModal(true);
+        }
+
+        function togglePasswordModal(show = null) {
+            const modal = document.getElementById('password-modal');
+            const isHidden = modal.classList.contains('hidden');
+            const shouldShow = show !== null ? show : isHidden;
+            
+            if (shouldShow) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                setTimeout(() => document.getElementById('passcode-input').focus(), 150);
+            } else {
+                modal.classList.remove('flex');
+                modal.classList.add('hidden');
+            }
+        }
+
+        function validatePasscode() {
+            const code = document.getElementById('passcode-input').value;
+            if (code === '0101') {
+                togglePasswordModal(false);
+                toggleSettingsModal();
+            } else {
+                showToast("ລະຫັດຜ່ານບໍ່ຖືກຕ້ອງ!");
+            }
+        }
+
+        // Custom background handlers
+        function applyCustomBackgroundValue(value) {
+            const body = document.body;
+            const blobs = document.querySelectorAll('.fluid-blob');
+            
+            // Hide fluid blobs
+            blobs.forEach(b => b.style.display = 'none');
+            
+            // Apply background style
+            body.style.backgroundImage = `url(${value})`;
+            body.style.backgroundSize = 'cover';
+            body.style.backgroundPosition = 'center';
+            body.style.backgroundAttachment = 'fixed';
+            body.style.backgroundRepeat = 'no-repeat';
+            
+            document.getElementById('custom-bg-status').classList.remove('hidden');
+            
+            // Populate input if it's link URL
+            if (appSettings.customBgSource === "link") {
+                document.getElementById('bg-url-input').value = value;
+            }
+        }
+
+        function setCustomBgTab(tab) {
+            const tabLink = document.getElementById('tab-bg-link');
+            const tabUpload = document.getElementById('tab-bg-upload');
+            const linkContent = document.getElementById('bg-link-content');
+            const uploadContent = document.getElementById('bg-upload-content');
+            
+            if (tab === 'link') {
+                tabLink.className = "flex-1 py-1.5 rounded-lg text-[10px] font-bold text-cyan-400 bg-white/5 transition-all";
+                tabUpload.className = "flex-1 py-1.5 rounded-lg text-[10px] font-bold text-slate-400 hover:text-white transition-all";
+                linkContent.classList.remove('hidden');
+                uploadContent.classList.add('hidden');
+            } else {
+                tabLink.className = "flex-1 py-1.5 rounded-lg text-[10px] font-bold text-slate-400 hover:text-white transition-all";
+                tabUpload.className = "flex-1 py-1.5 rounded-lg text-[10px] font-bold text-cyan-400 bg-white/5 transition-all";
+                linkContent.classList.add('hidden');
+                uploadContent.classList.remove('hidden');
+            }
+        }
+
+        function applyCustomBgUrl() {
+            const url = document.getElementById('bg-url-input').value.trim();
+            if (!url) {
+                showToast("ກະລຸນາປ້ອນລິ້ງຮູບພາບ!");
+                return;
+            }
+            
+            appSettings.bgType = "custom";
+            appSettings.customBgSource = "link";
+            appSettings.customBgValue = url;
+            saveSettings();
+            
+            applyCustomBackgroundValue(url);
+            showToast("ນຳໃຊ້ພື້ນຫຼັງສ່ວນຕົວສຳເລັດ!");
+        }
+
+        function handleCustomBgUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const base64Data = e.target.result;
+                
+                appSettings.bgType = "custom";
+                appSettings.customBgSource = "upload";
+                appSettings.customBgValue = base64Data;
+                saveSettings();
+                
+                applyCustomBackgroundValue(base64Data);
+                showToast("ອັບໂຫຼດ ແລະ ນຳໃຊ້ພື້ນຫຼັງສ່ວນຕົວສຳເລັດ!");
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearCustomBackground() {
+            appSettings.bgType = "theme";
+            appSettings.customBgValue = "";
+            saveSettings();
+            
+            // Re-apply theme
+            changeBackgroundTheme(appSettings.theme, true);
+        }
+
+        // On document load, boot things up!
+        window.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            renderDashboard();
+            setupInteractiveSliders();
+            loadSettings(); // Load persisted settings on start
+            setupMouseTiltForCards();
+            setupBannerParallax();
+            
+            // Add Enter key listener for passcode
+            const input = document.getElementById('passcode-input');
+            if (input) {
+                input.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') validatePasscode();
+                });
+            }
+        });
+
+        // Render Dashboard Galleries List
+        function renderDashboard() {
+            const grid = document.getElementById('galleries-grid');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            galleriesData.forEach(gallery => {
+                const card = document.createElement('div');
+                card.className = "liquid-glass-panel liquid-glass-card rounded-squircle overflow-hidden cursor-pointer group elastic-transition hover:scale-[1.02] flex flex-col justify-end p-6 refracted min-h-[320px]";
+                card.onclick = () => openGallery(gallery.id);
+
+                card.innerHTML = `
+                    <div class="glare-overlay"></div>
+                    
+                    <!-- Background image with scale effect -->
+                    <div class="absolute inset-0 z-0 overflow-hidden bg-slate-950 flex items-center justify-center">
+                        <img src="${gallery.coverUrl}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out select-none opacity-80" alt="${gallery.title}">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#030712]/95 via-[#030712]/40 to-transparent"></div>
+                    </div>
+
+                    <!-- Gallery card details -->
+                    <div class="relative z-10 space-y-2 pointer-events-none transform translate-y-3 group-hover:translate-y-0 transition-transform duration-500">
+                        <div class="flex items-center justify-between">
+                            <span class="inline-block px-2.5 py-0.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-[10px] font-bold text-cyan-400 uppercase tracking-widest">${gallery.brand}</span>
+                            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">${gallery.itemCount} Items</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white tracking-wide">${gallery.title}</h3>
+                        <p class="text-xs text-slate-300 line-clamp-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">${gallery.desc}</p>
+                    </div>
+                `;
+
+                grid.appendChild(card);
+            });
+            
+            setupMouseTiltForCards();
+            lucide.createIcons();
+        }
+
+        // Open specific Gallery view
+        function openGallery(galleryId) {
+            if (galleryId !== 'bags') return; 
+            
+            const dashboard = document.getElementById('dashboard-view');
+            const galleryView = document.getElementById('gallery-view');
+            
+            dashboard.classList.add('hidden');
+            galleryView.classList.remove('hidden');
+            
+            const gallery = galleriesData.find(g => g.id === galleryId);
+            document.getElementById('active-gallery-title').innerHTML = `
+                <i data-lucide="package" class="w-6 h-6 text-cyan-400 inline-block mr-2 align-middle"></i>
+                ${gallery.title}
+            `;
+            document.getElementById('active-gallery-desc').textContent = gallery.desc;
+            
+            currentFilter = "all";
+            renderFilters();
+            renderGallery();
+            
+            galleryView.scrollIntoView({ behavior: 'smooth' });
+            lucide.createIcons();
+        }
+
+        // Return back to dashboard main page
+        function showDashboardView() {
+            const dashboard = document.getElementById('dashboard-view');
+            const galleryView = document.getElementById('gallery-view');
+            
+            galleryView.classList.add('hidden');
+            dashboard.classList.remove('hidden');
+            
+            dashboard.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 1. Populate filters in navbar
+        function renderFilters() {
+            const nav = document.getElementById('filter-nav');
+            const navMobile = document.getElementById('filter-nav-mobile');
+            nav.innerHTML = '';
+            navMobile.innerHTML = '';
+
+            Object.entries(categories).forEach(([key, value]) => {
+                const isActive = currentFilter === key;
+                
+                // Desktop elements
+                const btn = document.createElement('button');
+                btn.className = `px-5 py-2 rounded-full text-xs font-semibold tracking-wide transition-all duration-300 ${isActive ? 'bg-white/15 border border-white/20 text-white shadow-md font-bold' : 'text-slate-400 hover:text-white hover:bg-white/5 border border-transparent'}`;
+                btn.innerHTML = value;
+                btn.onclick = () => setFilter(key);
+                nav.appendChild(btn);
+
+                // Mobile elements
+                const btnM = document.createElement('button');
+                btnM.className = `px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${isActive ? 'bg-cyan-500 text-white font-bold' : 'bg-white/5 text-slate-300 hover:bg-white/10'}`;
+                btnM.innerHTML = value;
+                btnM.onclick = () => setFilter(key);
+                navMobile.appendChild(btnM);
+            });
+        }
+
+        // Apply selected gallery category filter
+        function setFilter(category) {
+            currentFilter = category;
+            renderFilters();
+            renderGallery();
+            
+            // Adjust title and count
+            const titleEl = document.getElementById('gallery-title');
+            titleEl.textContent = `ໝວດໝູ່: ${categories[category]}`;
+        }
+
+        // 2. Render Gallery Cards inside grid
+        function renderGallery() {
+            const grid = document.getElementById('gallery-grid');
+            grid.innerHTML = '';
+
+            const filteredData = currentFilter === 'all' 
+                ? galleryData 
+                : galleryData.filter(item => item.category === currentFilter);
+
+            document.getElementById('item-count').textContent = `ກຳລັງສະແດງ ${filteredData.length} ຮູບ Mockup`;
+
+            if (filteredData.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full py-16 text-center space-y-3">
+                        <div class="w-16 h-16 rounded-full bg-slate-800 flex items-center justify-center mx-auto text-slate-500">
+                            <i data-lucide="image" class="w-8 h-8"></i>
+                        </div>
+                        <p class="text-slate-400 text-sm font-semibold">ບໍ່ມີຮູບພາບໃນໝວດໝູນີ້</p>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            filteredData.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = "liquid-glass-panel liquid-glass-card rounded-squircle overflow-hidden cursor-pointer group elastic-transition hover:scale-[1.02] aspect-square flex flex-col justify-end p-6 refracted";
+                card.setAttribute('data-id', item.id);
+                card.onclick = () => openLightbox(galleryData.indexOf(item));
+
+                card.innerHTML = `
+                    <!-- Interactive specular glow inside the card -->
+                    <div class="glare-overlay"></div>
+                    
+                    <!-- Background image with smooth scale effect -->
+                    <div class="absolute inset-0 z-0 overflow-hidden bg-slate-950 flex items-center justify-center">
+                        <img src="${item.url}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out select-none" alt="${item.title}" onerror="this.src='https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#030712]/95 via-[#030712]/30 to-transparent"></div>
+                    </div>
+
+                    <!-- Card content overlapping glass -->
+                    <div class="relative z-10 space-y-2 pointer-events-none transform translate-y-3 group-hover:translate-y-0 transition-transform duration-500">
+                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-[10px] font-bold text-cyan-400 uppercase tracking-widest">${item.laoCategory || item.category}</span>
+                        <h3 class="text-base font-bold text-white tracking-wide">${item.laoTitle || item.title}</h3>
+                        <p class="text-[11px] text-slate-300 line-clamp-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">${item.desc}</p>
+                    </div>
+                `;
+
+                grid.appendChild(card);
+            });
+
+            // Re-apply 3D mouse tilt tracking
+            setupMouseTiltForCards();
+            lucide.createIcons();
+        }
+
+        // 3. Interactive live controls system for Liquid Glass customization
+        function setupInteractiveSliders() {
+            const sliderRefraction = document.getElementById('slider-refraction');
+            const sliderBlur = document.getElementById('slider-blur');
+            const sliderSpecular = document.getElementById('slider-specular');
+
+            const valRefraction = document.getElementById('val-refraction');
+            const valBlur = document.getElementById('val-blur');
+            const valSpecular = document.getElementById('val-specular');
+
+            sliderRefraction.addEventListener('input', (e) => {
+                valRefraction.textContent = `${e.target.value}px`;
+                appSettings.refraction = parseInt(e.target.value);
+                saveSettings();
+                applySettings(e.target.value, sliderBlur.value, sliderSpecular.value);
+            });
+
+            sliderBlur.addEventListener('input', (e) => {
+                valBlur.textContent = `${e.target.value}px`;
+                appSettings.blur = parseInt(e.target.value);
+                saveSettings();
+                applySettings(sliderRefraction.value, e.target.value, sliderSpecular.value);
+            });
+
+            sliderSpecular.addEventListener('input', (e) => {
+                valSpecular.textContent = `${e.target.value}%`;
+                appSettings.specular = parseInt(e.target.value);
+                saveSettings();
+                applySettings(sliderRefraction.value, sliderBlur.value, e.target.value);
+            });
+        }
+
+        function applySettings(refraction, blur, specular) {
+            const map = document.getElementById('displacement-map');
+            if (map) {
+                map.setAttribute('scale', refraction);
+            }
+            document.documentElement.style.setProperty('--glass-blur', `${blur}px`);
+            document.documentElement.style.setProperty('--specular-opacity', specular / 100);
+        }
+
+        function resetSliders() {
+            appSettings.refraction = 35;
+            appSettings.blur = 24;
+            appSettings.specular = 45;
+            saveSettings();
+
+            document.getElementById('slider-refraction').value = 35;
+            document.getElementById('slider-blur').value = 24;
+            document.getElementById('slider-specular').value = 45;
+
+            document.getElementById('val-refraction').textContent = "35px";
+            document.getElementById('val-blur').textContent = "24px";
+            document.getElementById('val-specular').textContent = "45%";
+
+            applySettings(35, 24, 45);
+            showToast("ຣີເຊັດຄ່າ Studio Sliders ສໍາເລັດ!");
+        }
+
+        // 4. Premium Mouse Tilt & Light Beam tracking system
+        function setupMouseTiltForCards() {
+            const cards = document.querySelectorAll('.liquid-glass-card, #liquid-banner');
+            cards.forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+
+                    const midX = rect.width / 2;
+                    const midY = rect.height / 2;
+
+                    const rotateX = -(y - midY) / (rect.height / 15);
+                    const rotateY = (x - midX) / (rect.width / 15);
+
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+                    
+                    card.style.setProperty('--mouse-x', `${(x / rect.width) * 100}%`);
+                    card.style.setProperty('--mouse-y', `${(y / rect.height) * 100}%`);
+
+                    const rad = Math.atan2(y - midY, x - midX);
+                    const deg = rad * (180 / Math.PI);
+                    card.style.setProperty('--light-angle', `${deg + 180}deg`);
+                });
+
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)`;
+                    card.style.setProperty('--light-angle', '135deg');
+                });
+            });
+        }
+
+        function setupBannerParallax() {
+            const banner = document.getElementById('liquid-banner');
+            if (banner) {
+                banner.addEventListener('mousemove', (e) => {
+                    const rect = banner.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    banner.style.setProperty('--mouse-x', `${(x / rect.width) * 100}%`);
+                    banner.style.setProperty('--mouse-y', `${(y / rect.height) * 100}%`);
+                });
+            }
+        }
+
+        // 5. LIGHTBOX SYSTEM WITH COLLAPSIBLE SPECS SHEET
+        function openLightbox(index) {
+            activeLightboxIndex = index;
+            const item = galleryData[index];
+            const modal = document.getElementById('lightbox');
+            const img = document.getElementById('lightbox-img');
+            const title = document.getElementById('lightbox-title');
+            const badge = document.getElementById('lightbox-badge');
+            const download = document.getElementById('lightbox-download');
+
+            img.src = item.url;
+            title.textContent = item.laoTitle || item.title;
+            badge.textContent = item.laoCategory || item.category;
+            download.href = item.url;
+
+            // Render detailed specs dynamically
+            if (item.specs) {
+                document.getElementById('spec-dimensions').textContent = item.specs.dimensions;
+                document.getElementById('spec-material').textContent = item.specs.material;
+                document.getElementById('spec-printing').textContent = item.specs.printing;
+                document.getElementById('spec-area').textContent = item.specs.area;
+            } else {
+                // For AI generated images
+                document.getElementById('spec-dimensions').textContent = "ກຳນົດເອງຕາມການດາວໂຫຼດ";
+                document.getElementById('spec-material').textContent = "ຮູບພາບດິຈິຕອນ AI ຄວາມລະອຽດສູງ";
+                document.getElementById('spec-printing').textContent = "Digital File";
+                document.getElementById('spec-area').textContent = "Full View Area";
+            }
+            document.getElementById('spec-description').textContent = item.desc;
+
+            // Generate dot navigation
+            renderLightboxDots();
+
+            // Set specs default visible and apply state
+            isSpecsOpen = true;
+            applySpecsPanelState();
+
+            // Reveal
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+            }, 10);
+            
+            document.body.style.overflow = 'hidden'; 
+        }
+
+        function closeLightbox() {
+            const modal = document.getElementById('lightbox');
+            modal.classList.add('opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                document.body.style.overflow = 'auto'; 
+            }, 300);
+        }
+
+        function nextImage() {
+            activeLightboxIndex = (activeLightboxIndex + 1) % galleryData.length;
+            transitionLightboxImage();
+        }
+
+        function prevImage() {
+            activeLightboxIndex = (activeLightboxIndex - 1 + galleryData.length) % galleryData.length;
+            transitionLightboxImage();
+        }
+
+        function transitionLightboxImage() {
+            const img = document.getElementById('lightbox-img');
+            img.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                const item = galleryData[activeLightboxIndex];
+                img.src = item.url;
+                document.getElementById('lightbox-title').textContent = item.laoTitle || item.title;
+                document.getElementById('lightbox-badge').textContent = item.laoCategory || item.category;
+                document.getElementById('lightbox-download').href = item.url;
+                
+                if (item.specs) {
+                    document.getElementById('spec-dimensions').textContent = item.specs.dimensions;
+                    document.getElementById('spec-material').textContent = item.specs.material;
+                    document.getElementById('spec-printing').textContent = item.specs.printing;
+                    document.getElementById('spec-area').textContent = item.specs.area;
+                } else {
+                    document.getElementById('spec-dimensions').textContent = "ກຳນົດເອງຕາມການດາວໂຫຼດ";
+                    document.getElementById('spec-material').textContent = "ຮູບພາບດິຈິຕອນ AI ຄວາມລະອຽດສູງ";
+                    document.getElementById('spec-printing').textContent = "Digital File";
+                    document.getElementById('spec-area').textContent = "Full View Area";
+                }
+                document.getElementById('spec-description').textContent = item.desc;
+                
+                img.style.transform = 'scale(1)';
+                renderLightboxDots();
+            }, 200);
+        }
+
+        function renderLightboxDots() {
+            const dotsContainer = document.getElementById('lightbox-dots');
+            dotsContainer.innerHTML = '';
+
+            galleryData.forEach((_, idx) => {
+                const dot = document.createElement('button');
+                const isActive = idx === activeLightboxIndex;
+                dot.className = `w-3 h-3 rounded-full transition-all duration-300 ${isActive ? 'bg-cyan-400 w-8' : 'bg-white/20 hover:bg-white/40'}`;
+                dot.onclick = () => {
+                    activeLightboxIndex = idx;
+                    transitionLightboxImage();
+                };
+                dotsContainer.appendChild(dot);
+            });
+        }
+
+        // Toggle specifications panel visibility inside full page lightbox
+        function toggleSpecsPanel() {
+            isSpecsOpen = !isSpecsOpen;
+            applySpecsPanelState();
+        }
+
+        function applySpecsPanelState() {
+            const panel = document.getElementById('lightbox-specs-panel');
+            const imgWrapper = document.getElementById('lightbox-img-wrapper');
+            
+            if (isSpecsOpen) {
+                panel.classList.remove('translate-x-[110%]');
+                imgWrapper.classList.add('lg:mr-[400px]');
+            } else {
+                panel.classList.add('translate-x-[110%]');
+                imgWrapper.classList.remove('lg:mr-[400px]');
+            }
+        }
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === "Escape") {
+                closeLightbox();
+            } else if (e.key === "ArrowRight" && !document.getElementById('lightbox').classList.contains('hidden')) {
+                nextImage();
+            } else if (e.key === "ArrowLeft" && !document.getElementById('lightbox').classList.contains('hidden')) {
+                prevImage();
+            }
+        });
+
+        // 6. GENERATE WALLPAPER VIA IMAGEN-4 GEMINI API
+        function setPromptIdea(text) {
+            document.getElementById('prompt-input').value = text;
+        }
+
+        // Open settings and scroll to AI Generator inside modal
+        function scrollToGenerator() {
+            const modal = document.getElementById('settings-modal');
+            if (modal.classList.contains('hidden')) {
+                toggleSettingsModal();
+            }
+            
+            setTimeout(() => {
+                const target = document.getElementById('ai-generator-modal-section');
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            }, 150);
+        }
+
+        async function fetchWithRetry(url, options, retries = 5, delay = 1000) {
+            for (let i = 0; i < retries; i++) {
+                try {
+                    const response = await fetch(url, options);
+                    if (response.ok) return await response.json();
+                } catch (err) {
+                    if (i === retries - 1) throw err;
+                }
+                await new Promise(resolve => setTimeout(resolve, delay));
+                delay *= 2; 
+            }
+        }
+
+        async function generateAIImage() {
+            const promptInput = document.getElementById('prompt-input').value.trim();
+            if (!promptInput) {
+                showToast("ກະລຸນາປ້ອນຄຳສັ່ງ (Prompt) ກ່ອນເລີ່ມການສ້າງ!");
+                return;
+            }
+
+            const placeholder = document.getElementById('ai-placeholder-content');
+            const loader = document.getElementById('ai-loader');
+            const wrapper = document.getElementById('ai-image-wrapper');
+            const btnGenerate = document.getElementById('btn-generate');
+
+            placeholder.classList.add('hidden');
+            wrapper.classList.add('hidden');
+            loader.classList.remove('hidden');
+            btnGenerate.disabled = true;
+            btnGenerate.style.opacity = "0.7";
+
+            try {
+                const requestPayload = {
+                    instances: [
+                        { prompt: promptInput }
+                    ],
+                    parameters: {
+                        sampleCount: 1,
+                        aspectRatio: "1:1"
+                    }
+                };
+
+                const url = `https://generativelanguage.googleapis.com/v1beta/models/imagen-4.0-generate-001:predict?key=${apiKey}`;
+
+                const result = await fetchWithRetry(url, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(requestPayload)
+                });
+
+                if (result && result.predictions && result.predictions[0] && result.predictions[0].bytesBase64Encoded) {
+                    const base64Data = result.predictions[0].bytesBase64Encoded;
+                    currentAiImageUrl = `data:image/png;base64,${base64Data}`;
+                    currentAiPrompt = promptInput;
+
+                    const outputImg = document.getElementById('ai-output-img');
+                    outputImg.src = currentAiImageUrl;
+                    
+                    document.getElementById('ai-active-prompt').textContent = promptInput;
+                    document.getElementById('ai-download-link').href = currentAiImageUrl;
+
+                    loader.classList.add('hidden');
+                    wrapper.classList.remove('hidden');
+                } else {
+                    throw new Error("Invalid API response format");
+                }
+
+            } catch (error) {
+                console.error(error);
+                loader.classList.add('hidden');
+                placeholder.classList.remove('hidden');
+                showToast("ການສ້າງຮູບພາບຫຼົ້ມເຫຼວ, ກະລຸນາລອງໃໝ່ອີກຄັ້ງ!");
+            } finally {
+                btnGenerate.disabled = false;
+                btnGenerate.style.opacity = "1";
+            }
+        }
+
+        function addGeneratedToGallery() {
+            if (!currentAiImageUrl) return;
+
+            generatedImagesCount++;
+            const newId = galleryData.length + 1;
+            const newItem = {
+                id: newId,
+                title: `AI Liquid Glass Mockup Art #${generatedImagesCount}`,
+                laoTitle: `ຜົນງານ AI ກະເປົາ #${generatedImagesCount}`,
+                category: "ai",
+                laoCategory: "AI ສ້າງ",
+                url: currentAiImageUrl,
+                desc: currentAiPrompt,
+                specs: null
+            };
+
+            galleryData.unshift(newItem);
+            
+            // Update item count of the gallery card
+            const bagGallery = galleriesData.find(g => g.id === 'bags');
+            if (bagGallery) {
+                bagGallery.itemCount = galleryData.length;
+            }
+            
+            // If we are currently on the dashboard, open the gallery
+            const dashboard = document.getElementById('dashboard-view');
+            if (!dashboard.classList.contains('hidden')) {
+                openGallery('bags');
+            } else {
+                setFilter("ai");
+            }
+            
+            // Close Settings Modal automatically when added to gallery
+            toggleSettingsModal();
+            
+            document.getElementById('gallery-grid').scrollIntoView({ behavior: 'smooth' });
+            showToast("ເພີ່ມຮູບພາບ AI ເຂົ້າຄັງຮູບສຳເລັດແລ້ວ!");
+
+            document.getElementById('ai-image-wrapper').classList.add('hidden');
+            document.getElementById('ai-placeholder-content').classList.remove('hidden');
+            document.getElementById('prompt-input').value = '';
+            currentAiImageUrl = "";
+            
+            // Rerender dashboard count in case we return later
+            renderDashboard();
+        }
+
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = "fixed bottom-5 right-5 z-50 liquid-glass-panel px-6 py-3 rounded-full text-xs font-bold text-slate-100 flex items-center gap-2 border-cyan-500/40 shadow-lg shadow-cyan-500/10 transition-all transform translate-y-10 opacity-0";
+            toast.innerHTML = `
+                <i data-lucide="info" class="w-4 h-4 text-cyan-400"></i>
+                <span>${message}</span>
+            `;
+            document.body.appendChild(toast);
+            lucide.createIcons();
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-10', 'opacity-0');
+            }, 10);
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-10', 'opacity-0');
+                setTimeout(() => {
+                    toast.remove();
+                }, 300);
+            }, 3000);
+        }
+
+        // 8. GLOBAL CUSTOMIZATION SYSTEM (Background/Fluid controls)
+        function toggleSettingsModal() {
+            const modal = document.getElementById('settings-modal');
+            if (modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            } else {
+                modal.classList.remove('flex');
+                modal.classList.add('hidden');
+            }
+        }
+
+        function changeBackgroundTheme(theme, showToastFlag = true) {
+            appSettings.theme = theme;
+            appSettings.bgType = "theme";
+            saveSettings();
+
+            // Clear body custom background
+            document.body.style.backgroundImage = 'none';
+            const statusLabel = document.getElementById('custom-bg-status');
+            if (statusLabel) statusLabel.classList.add('hidden');
+
+            const blobs = document.querySelectorAll('.fluid-blob');
+            if (theme === 'dark') {
+                blobs.forEach(b => b.style.display = 'none');
+                document.body.style.backgroundColor = '#030712';
+            } else {
+                blobs.forEach(b => b.style.display = 'block');
+            }
+            
+            if (showToastFlag) {
+                showToast("ປ່ຽນຮູບແບບພື້ນຫຼັງສຳເລັດ!");
+            }
+        }
+
+        function adjustFluidSpeed(seconds, showToastFlag = true) {
+            appSettings.speed = seconds;
+            saveSettings();
+
+            const blobs = document.querySelectorAll('.fluid-blob');
+            blobs.forEach(b => {
+                b.style.animationDuration = `${seconds}s`;
+            });
+            
+            highlightSpeedButton(seconds);
+            
+            if (showToastFlag) {
+                showToast("ປັບຄວາມໄວຂອງຂອງແຫຼວສຳເລັດ!");
+            }
+        }
+
+        function highlightSpeedButton(seconds) {
+            const btnFast = document.getElementById('speed-fast');
+            const btnNormal = document.getElementById('speed-normal');
+            const btnSlow = document.getElementById('speed-slow');
+            
+            if (btnFast && btnNormal && btnSlow) {
+                // Reset classes
+                [btnFast, btnNormal, btnSlow].forEach(btn => {
+                    btn.className = "flex-1 py-1.5 px-3 rounded-lg bg-white/5 text-xs text-slate-300 hover:bg-white/10";
+                });
+                
+                // Highlight active button
+                if (seconds === 12) btnFast.className = "flex-1 py-1.5 px-3 rounded-lg bg-cyan-500 text-white text-xs font-bold shadow-md shadow-cyan-500/20";
+                else if (seconds === 22) btnNormal.className = "flex-1 py-1.5 px-3 rounded-lg bg-cyan-500 text-white text-xs font-bold shadow-md shadow-cyan-500/20";
+                else if (seconds === 45) btnSlow.className = "flex-1 py-1.5 px-3 rounded-lg bg-cyan-500 text-white text-xs font-bold shadow-md shadow-cyan-500/20";
+            }
+        }
+    </script>
+</body>
+</html>
